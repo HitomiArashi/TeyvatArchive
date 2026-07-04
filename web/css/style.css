@@ -1,0 +1,420 @@
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: #121212; 
+    color: #e0e0e0; 
+    margin: 0; 
+    padding: 0; 
+}
+
+header { 
+    background: #1f1f1f; 
+    padding: 15px 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-bottom: 2px solid #2c2c2c; 
+}
+
+header h1 { 
+    color: #f39c12; 
+    margin: 0; 
+    font-size: 24px; 
+}
+
+.wrapper { 
+    display: flex; 
+    min-height: calc(100vh - 70px); 
+}
+
+.sidebar { 
+    width: 240px; 
+    background: #1a1a1a; 
+    border-right: 2px solid #2c2c2c; 
+    padding-top: 20px; 
+}
+
+.sidebar a { 
+    display: block; 
+    padding: 15px 25px; 
+    color: #b0b0b0; 
+    text-decoration: none; 
+    font-weight: 600; 
+    transition: 0.2s; 
+    border-left: 4px solid transparent; 
+}
+
+.sidebar a:hover { 
+    background: #252525; 
+    color: #fff; 
+}
+
+.sidebar a.active { 
+    background: #2c3e50; 
+    color: #f39c12; 
+    border-left: 4px solid #f39c12; 
+}
+
+.main-content { 
+    flex: 1; 
+    padding: 30px; 
+    background: #141414; 
+}
+/* ==========================================================
+   UPDATED GENSHIN DYNAMIC GRID SYSTEM
+   ========================================================== */
+.grid { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 15px; 
+}
+
+/* Base card layout - uses a unified sleek dark background */
+.card-thumb { 
+    position: relative;
+    width: 140px; 
+    height: 175px; 
+    border-radius: 16px; 
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    background: #1f1f1f; /* Clean dark background frame */
+}
+
+.card-thumb:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+}
+
+/* Outer Outlines Based on Rarity Profiles */
+.border-5star {
+    border: 3px solid #d88e30; /* Strong, dark-gold outer frame */
+}
+
+.border-4star {
+    border: 3px solid #8e44ad; /* Strong purple outer frame */
+}
+
+/* Inner Avatar Crop Window */
+.avatar-frame {
+    width: 140px;
+    height: 130px; /* Shifted down slightly to look perfectly square inside the border */
+    overflow: hidden;
+    transition: background 0.2s;
+}
+
+.avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Keeps transparent character portraits from cutting off */
+}
+
+/* --- DYNAMIC ELEMENTAL BACKGROUNDS --- */
+.bg-pyro    { background: linear-gradient(135deg, #ff7675, #c0392b); }
+.bg-hydro   { background: linear-gradient(135deg, #74b9ff, #2980b9); }
+.bg-cryo    { background: linear-gradient(135deg, #a29bfe, #74b9ff); }
+.bg-electro { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+.bg-dendro  { background: linear-gradient(135deg, #55efc4, #27ae60); }
+.bg-geo     { background: linear-gradient(135deg, #ffeaa7, #d35400); }
+.bg-anemo   { background: linear-gradient(135deg, #81ecec, #00cec9); }
+.bg-default { background: #2c3e50; }
+
+/* --- HIGH-CONTRAST CORNER RARITY BADGES --- */
+.star-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    z-index: 2;
+}
+
+.badge-5star {
+    background: #a06018; /* Darker, deep gold to stand out against bright backgrounds */
+    border: 1px solid #e67e22;
+}
+
+.badge-4star {
+    background: #5b2c7a; /* Rich, dark purple */
+    border: 1px solid #8e44ad;
+}
+
+/* Character Name Banner under the image partition line */
+.char-name-banner {
+    flex: 1;
+    background: #2c2c2c; 
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 13px;
+    text-align: center;
+    padding: 2px 4px;
+    border-top: 1px solid #2c2c2c;
+}
+
+/* Weapon Image Background Framework */
+.bg-weapon-5star { background: linear-gradient(135deg, #5c4632, #bc7228); }
+.bg-weapon-4star { background: linear-gradient(135deg, #3c324c, #795494); }
+
+/* Sleek Enemy Presentation Style */
+.border-enemy {
+    border: 3px solid #7f8c8d; /* Balanced solid metallic border frame */
+}
+
+.bg-enemy-box { 
+    background: linear-gradient(135deg, #4f5d5e, #2c3e50); /* Custom light slate-grey gradient */
+}
+
+/* Moderator Action Cards */
+.card-thumb.action-card {
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+/* Light Green highlight for Add button */
+.btn-add-card {
+    border: 3px dashed #27ae60;
+    color: #2ecc71;
+}
+.btn-add-card:hover {
+    background: #1e3d29;
+    transform: translateY(-4px);
+}
+
+/* Dark Red state for Delete button (No items selected) */
+.btn-delete-card {
+    border: 3px dashed #7f2c2c;
+    color: #c0392b;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Light Red highlight state when checkbox is active */
+.btn-delete-card.active-delete {
+    border: 3px solid #e74c3c;
+    color: #ff7675;
+    background: #3d1e1e;
+    opacity: 1;
+    cursor: pointer;
+}
+.btn-delete-card.active-delete:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* Top-Left Absolute Checkbox Wrapper */
+.select-wrapper {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 10;
+}
+
+.select-wrapper input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #e74c3c; /* Red accent color when checked */
+}
+
+#btnCancelDelete:hover { background: #e74c3c !important; transform: translateY(-2px); }
+#btnConfirmDelete:hover { background: #2ecc71 !important; transform: translateY(-2px); }
+
+/* Add Item Form Overlay Window */
+.form-modal-overlay {
+    display: none; 
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    background: rgba(0, 0, 0, 0.75); 
+    z-index: 1001; 
+    justify-content: center; 
+    align-items: center;
+}
+
+.form-modal-content {
+    background: #1f1f1f; 
+    border: 2px solid #27ae60; 
+    padding: 30px; 
+    border-radius: 14px; 
+    width: 420px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    color: #e0e0e0;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #bdc3c7;
+}
+
+.form-group input[type="text"], 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    background: #141414;
+    border: 1px solid #2c2c2c;
+    border-radius: 6px;
+    color: #fff;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: #2ecc71;
+    outline: none;
+}
+
+.rarity-checkbox-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.rarity-checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* Add Button Form States */
+.btn-submit-add {
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: 0.2s;
+    /* Default dark-green disabled appearance */
+    background: #1e3d29;
+    color: #8da495;
+    cursor: not-allowed;
+}
+
+/* Light green enabled accent tone state */
+.btn-submit-add.enabled {
+    background: #27ae60;
+    color: #fff;
+    cursor: pointer;
+}
+
+.btn-submit-add.enabled:hover {
+    background: #2ecc71;
+    transform: translateY(-2px);
+}
+
+/* Special Style for Characters with Unknown Rarity */
+.border-unknown {
+    border: 3px solid #ff7675; /* Smooth light red border profile line */
+    box-shadow: 0 0 8px rgba(255, 118, 117, 0.4);
+}
+
+.badge-unknown {
+    background: #c0392b; /* Dark crimson badge label */
+    border: 1px solid #ff7675;
+}
+
+/* --- COMPLETE WEAPON SPECTRUM GRADIENTS --- */
+/* 5★ Yellow/Gold */
+.border-5star { border: 3px solid #bc7228; }
+.badge-5star { background: #bc7228; color: #fff; }
+.bg-weapon-5star { background: linear-gradient(135deg, #5c4632, #bc7228); }
+
+/* 4★ Purple */
+.border-4star { border: 3px solid #795494; }
+.badge-4star { background: #795494; color: #fff; }
+.bg-weapon-4star { background: linear-gradient(135deg, #3c324c, #795494); }
+
+/* 3★ Blue */
+.border-3star { border: 3px solid #256c8a; }
+.badge-3star { background: #256c8a; color: #fff; }
+.bg-weapon-3star { background: linear-gradient(135deg, #223c52, #256c8a); }
+
+/* 2★ Green */
+.border-2star { border: 3px solid #288f54; }
+.badge-2star { background: #288f54; color: #fff; }
+.bg-weapon-2star { background: linear-gradient(135deg, #1e3a27, #288f54); }
+
+/* 1★ Gray */
+.border-1star { border: 3px solid #5a5a5a; }
+.badge-1star { background: #5a5a5a; color: #fff; }
+.bg-weapon-1star { background: linear-gradient(135deg, #2c2c2c, #5a5a5a); }
+
+/* Administrative Data Table Configurations */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.admin-table th, .admin-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #2c2c2c;
+}
+
+.admin-table th {
+    background: #242424;
+    color: #bdc3c7;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.admin-table tr:hover {
+    background: #202020;
+}
+
+/* Operational Utility Buttons */
+.btn-action {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+    margin-right: 5px;
+    transition: 0.2s;
+}
+.btn-show { background: #34495e; color: #ecf0f1; }
+.btn-edit { background: #f39c12; color: #fff; }
+.btn-ban { background: #d35400; color: #fff; }
+.btn-delete-user { background: #c0392b; color: #fff; }
+
+.btn-action:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+/* Status Labels */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+.status-active { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+.status-banned { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
