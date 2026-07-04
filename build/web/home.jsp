@@ -21,7 +21,7 @@
 <head>
  <title>Genshin Impact Wiki Database</title>
  <!-- Using the request context path ensures Tomcat always resolves the CSS location correctly -->
- <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/style.css">
+ <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/style.css">    
 </head>
 
 <body>
@@ -95,6 +95,7 @@ if (c.getRarity() == 5) {
  
 String elementBgClass = "bg-" + ((c.getElement() != null) ? c.getElement().trim().toLowerCase() : "default");
  %>
+ <a href="detail?id=<%= c.getCharacterId() %>" style="text-decoration: none; color: inherit;">
  <div class="card-thumb <%= rarityBorderClass %>">
  <% if (isMod) { %>
  <div class="select-wrapper">
@@ -110,6 +111,7 @@ String elementBgClass = "bg-" + ((c.getElement() != null) ? c.getElement().trim(
  <%= c.getName() %>
  </div>
  </div>
+ </a>
  <% } 
 } %>
  </div>

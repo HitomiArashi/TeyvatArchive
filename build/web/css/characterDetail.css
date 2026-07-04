@@ -1,0 +1,212 @@
+/* ==========================================================================
+   WIKI CHARACTER DETAIL - STRUCTURAL FRAMES (Thiết kế chia khung rõ ràng)
+   ========================================================================== */
+
+/* Thiết lập màu sắc hệ động định hình viền khung */
+[data-element="pyro"]    { --element-color: #ef5350; --element-border: rgba(239, 83, 80, 0.3); --element-bg: #1c1415; }
+[data-element="hydro"]   { --element-color: #29b6f6; --element-border: rgba(41, 182, 246, 0.3); --element-bg: #121924; }
+[data-element="anemo"]   { --element-color: #26a69a; --element-border: rgba(38, 166, 154, 0.3); --element-bg: #111a18; }
+[data-element="electro"] { --element-color: #ab47bc; --element-border: rgba(171, 71, 188, 0.3); --element-bg: #191421; }
+[data-element="dendro"]  { --element-color: #9ccc65; --element-border: rgba(156, 204, 101, 0.3); --element-bg: #151a12; }
+[data-element="cryo"]    { --element-color: #26c6da; --element-border: rgba(38, 198, 218, 0.3); --element-bg: #121b1f; }
+[data-element="geo"]     { --element-color: #ffa726; --element-border: rgba(255, 167, 38, 0.3); --element-bg: #1f1912; }
+
+/* Nền tối của main-content */
+.main-content {
+    background-color: #121118 !important;
+    color: #e3e3e6 !important;
+    min-height: 100vh;
+    padding: 25px !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Nút quay lại */
+.back-btn {
+    display: inline-block;
+    color: #a09eb0;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+}
+.back-btn:hover { color: var(--element-color); }
+
+/* BỐ CỤC CHÍNH CHIA 2 CỘT KHUNG RÕ RÀNG */
+.wiki-container {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* ======= KHUNG TRÁI: THẺ CARD CHỨA AVATAR & TÊN ======= */
+.wiki-left-panel {
+    background-color: var(--element-bg, #1a1921);
+    border: 2px solid var(--element-color, #444); /* Đường viền bao quanh rõ rệt định hình khung */
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Khung phụ bọc riêng ảnh avatar để dễ quan sát */
+.wiki-avatar-box {
+    background-color: #0d0c10;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.wiki-avatar {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Khung phụ chứa thông tin chữ bên dưới ảnh */
+.wiki-left-panel-info {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+}
+
+.wiki-left-panel .wiki-rarity {
+    color: #ffb13d;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.wiki-left-panel h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin: 5px 0 15px 0;
+    color: #fff;
+}
+
+.wiki-left-panel-meta {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #b3b1bd;
+}
+
+/* ======= KHUNG PHẢI: CHỨA CÁC KHỐI THÔNG TIN CHIA PHẦN ======= */
+.wiki-right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Định dạng một hộp (card) thông tin độc lập */
+.wiki-card-block {
+    background-color: #1a1921;
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Viền xám mảnh phân định ranh giới */
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Tiêu đề phân chia tiểu mục bên trong hộp */
+.wiki-section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--element-color); /* Đường gạch dưới rõ ràng theo hệ */
+}
+
+/* Khung hiển thị các badge (thuộc tính) */
+.wiki-badge-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.wiki-badge {
+    padding: 6px 16px;
+    border-radius: 6px; /* Bo góc nhẹ góc vuông dễ nhìn */
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badge-element {
+    background-color: var(--element-color);
+    color: #121118;
+    border-color: var(--element-color);
+}
+
+.badge-weapon {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #d1d0d6;
+}
+
+.desc-text {
+    line-height: 1.6;
+    color: #b3b1bd;
+    font-size: 14.5px;
+    margin: 0;
+}
+
+/* ======= HỆ THỐNG PHÂN CHIA Ô CUNG MỆNH KHÉP KÍN ======= */
+.const-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Định hình từng ô Cung mệnh thành một hàng khép kín */
+.const-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #131218; /* Màu nền tối hơn hộp cha tạo chiều sâu */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Viền hộp riêng biệt */
+    padding: 15px 20px;
+    border-radius: 10px;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Khi di chuột vào ô cung mệnh nào, ô đó sẽ sáng viền hệ */
+.const-row:hover {
+    border-color: var(--element-color);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Khung vuông chứa số thứ tự Cung mệnh C1, C2... */
+.const-num-box {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--element-color);
+    border: 1px solid var(--element-border);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.const-row:hover .const-num-box {
+    background-color: var(--element-color);
+    color: #121118;
+}
+
+.const-detail h4 {
+    margin: 0 0 5px 0;
+    color: #fff;
+    font-size: 15px;
+}
+
+.const-detail p {
+    margin: 0;
+    color: #8e8c99;
+    font-size: 13.5px;
+    line-height: 1.45;
+}
