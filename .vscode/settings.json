@@ -1,0 +1,11 @@
+{
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "libs/jakarta_JSTL/jakarta.servlet.jsp.jstl-2.0.0.jar",
+        "libs/jakarta_JSTL/jakarta.servlet.jsp.jstl-api-2.0.0.jar",
+        "libs/jdbc/jaxb-api-2.1.jar",
+        "libs/jdbc/mssql-jdbc-13.4.0.jre8.jar",
+        "libs/jdbc/servlet-api.jar",
+        "libs/jdbc/sqljdbc42.jar"
+    ]
+}
