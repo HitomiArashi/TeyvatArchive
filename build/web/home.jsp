@@ -104,10 +104,10 @@ String elementBgClass = "bg-" + ((c.getElement() != null) ? c.getElement().trim(
  <% } %>
  
 <div class="star-badge <%= rarityBadgeClass %>" style="right: 8px;"><%= rarityText %></div>
- <div class="avatar-frame <%= elementBgClass %>" onclick="location.href='detail-character?id=<%= c.getCharacterId() %>'">
- <img src="<%= (c.getImageUrl() != null && !c.getImageUrl().isEmpty()) ? c.getImageUrl() : "images/characters/default-avatar.png" %>" alt="<%= c.getName() %>" />
+<div class="avatar-frame <%= elementBgClass %>">
+<img src="<%= (c.getImageUrl() != null && !c.getImageUrl().isEmpty()) ? c.getImageUrl() : "images/characters/default-avatar.png" %>" alt="<%= c.getName() %>" />
  </div>
- <div class="char-name-banner" onclick="location.href='detail-character?id=<%= c.getCharacterId() %>'">
+ <div class="char-name-banner">
  <%= c.getName() %>
  </div>
  </div>

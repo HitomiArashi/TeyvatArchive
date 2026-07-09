@@ -45,6 +45,7 @@ public class CharacterDAO {
                         character.setWeaponType(rs.getString("WeaponType"));
                         character.setRarity(rs.getInt("Rarity"));
                         character.setImageUrl(rs.getString("ImageURL"));
+                        character.setDescription(rs.getString("Description"));
                     }
                 }
             }

@@ -122,7 +122,7 @@ public class AddItemServlet extends HttpServlet {
         String query = "";
         switch (categoryType) {
             case "character":
-                query = "INSERT INTO Characters (Name, Element, WeaponType, Rarity, ImageURL) VALUES (?, ?, ?, ?, ?)";
+                query = "INSERT INTO Characters (Name, Element, WeaponType, Rarity, Description, ImageURL) VALUES (?, ?, ?, ?, ?, ?)";
                 break;
             case "weapon":
                 query = "INSERT INTO Weapons (Name, WeaponType, Rarity, ImageURL, Description) VALUES (?, ?, ?, ?, ?)";
@@ -143,7 +143,8 @@ public class AddItemServlet extends HttpServlet {
                 ps.setString(2, element);
                 ps.setString(3, weaponType);
                 ps.setInt(4, rarity);
-                ps.setString(5, savedImagePath);
+                ps.setString(5, description);
+                ps.setString(6, savedImagePath);
             } else if ("weapon".equals(categoryType)) {
                 ps.setString(1, name);
                 ps.setString(2, weaponType);

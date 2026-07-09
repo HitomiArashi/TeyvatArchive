@@ -5,15 +5,15 @@
         <servlet-class>controller.ManageAccountServlet</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>DetailServlet</servlet-name>
-        <servlet-class>controller.DetailServlet</servlet-class>
+        <servlet-name>CharacterDetailServlet</servlet-name>
+        <servlet-class>controller.CharacterDetailServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>ManageAccountServlet</servlet-name>
         <url-pattern>/ManageAccountServlet</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>DetailServlet</servlet-name>
-        <url-pattern>/detail</url-pattern>
+        <servlet-name>CharacterDetailServlet</servlet-name>
+        <url-pattern>/chardetail</url-pattern>
     </servlet-mapping>
 </web-app>

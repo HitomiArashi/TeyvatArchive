@@ -16,5 +16,8 @@ GO
 SELECT * FROM Enemies
 GO
 
+Select Description from Characters
+go
+
 SELECT * FROM Weapons
 GO

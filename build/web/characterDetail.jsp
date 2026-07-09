@@ -73,9 +73,19 @@
                                 <span class="wiki-badge badge-element"><%= c.getElement() %></span>
                                 <span class="wiki-badge badge-weapon"><%= c.getWeaponType() %></span>
                             </div>
-                            <h3 class="wiki-section-title">Tổng quan dữ liệu</h3>
+                            <h3 class="wiki-section-title">Mô tả nhân vật(Description)</h3>
                             <p class="desc-text">
-                                Kho lưu trữ Teyvat ghi nhận: <strong><%= c.getName() %></strong> là một nhân vật sở hữu sức mạnh nguyên tố <%= c.getElement() %>, sử dụng loại vũ khí <%= c.getWeaponType() %>.
+                                <% 
+                                    if (c.getDescription() != null && !c.getDescription().trim().isEmpty()) { 
+                                %>
+                                        <%= c.getDescription() %>
+                                <% 
+                                    } else { 
+                                %>
+                                        <span style="color: #8a8894; font-style: italic;">Chưa có thông tin mô tả chi tiết cho nhân vật này.</span>
+                                <% 
+                                    } 
+                                %>
                             </p>
                         </div>
 

@@ -43,3 +43,6 @@ ADD Rarity INT DEFAULT 5;
 
 UPDATE ArtifactSets SET Rarity = 5 WHERE SetName LIKE '%Emblem of Severed%';
 UPDATE ArtifactSets SET Rarity = 5 WHERE SetName LIKE '%Noblesse%';
+
+ALTER TABLE Accounts 
+ADD BanUntil DATETIME NULL;
