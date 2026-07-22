@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Context path="/GenshinAssignment"/>
+<!-- Tăng giới hạn số lượng phần tử gửi lên từ 50 thành 500 -->
+<Context path="/GenshinAssignment" maxFileCount="200">
+    
+    <!-- If you have any database connection <Resource> tags in here, leave them exactly as they are! -->
+
+</Context>

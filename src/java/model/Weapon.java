@@ -9,31 +9,33 @@ package model;
  * @author manhh
  */
 public class Weapon {
-    private int weaponId;
+    private String weaponId;
     private String name;
     private String weaponType; // Sword, Claymore, Polearm, Bow, Catalyst
     private int rarity;        // 1 to 5
     private int baseAtk;
     private String subStatType; // e.g., CRIT Rate, ATK%, Energy Recharge
+    private float subStatValue;
     private String description;
     private String imageUrl;
 
     public Weapon() {}
 
-    public Weapon(int weaponId, String name, String weaponType, int rarity, int baseAtk, String subStatType, String description, String imageUrl) {
+    public Weapon(String weaponId, String name, String weaponType, int rarity, int baseAtk, String subStatType, float subStatValue, String description, String imageUrl) {
         this.weaponId = weaponId;
         this.name = name;
         this.weaponType = weaponType;
         this.rarity = rarity;
         this.baseAtk = baseAtk;
         this.subStatType = subStatType;
+        this.subStatValue = subStatValue;
         this.description = description;
         this.imageUrl = imageUrl;
     }
 
     // Getters and Setters
-    public int getWeaponId() { return weaponId; }
-    public void setWeaponId(int weaponId) { this.weaponId = weaponId; }
+    public String getWeaponId() { return weaponId; }
+    public void setWeaponId(String weaponId) { this.weaponId = weaponId; }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
@@ -49,6 +51,9 @@ public class Weapon {
 
     public String getSubStatType() { return subStatType; }
     public void setSubStatType(String subStatType) { this.subStatType = subStatType; }
+    
+    public float getSubStatValue() { return subStatValue; }
+    public void setSubStatValue(float subStatValue) { this.subStatValue = subStatValue; }
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }

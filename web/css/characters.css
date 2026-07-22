@@ -1,0 +1,176 @@
+/* =========================================
+   PAGE HEADER & BUTTONS (QUẢN LÝ TOP BAR)
+   ========================================= */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+.page-title {
+    color: #ecf0f1;
+    font-size: 28px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-add, .btn-delete-bulk {
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-add { background-color: #27ae60; }
+.btn-add:hover { background-color: #2ecc71; }
+
+.btn-delete-bulk {
+    background-color: #c0392b;
+    display: none; /* Sẽ được JS bật lên khi có ô được tick */
+}
+.btn-delete-bulk:hover { background-color: #e74c3c; }
+
+/* =========================================
+   CHARACTER GRID & CARDS (LƯỚI & THẺ)
+   ========================================= */
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+    align-content: start !important; /* Dồn hàng lên trên */
+}
+
+.char-card {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    height: 230px !important; /* Khóa cứng chiều cao */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.char-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(52, 152, 219, 0.4);
+}
+
+/* Khung ảnh đại diện */
+.char-card > div:first-child {
+    flex: 1; 
+    min-height: 0 !important;
+    background-color: #2c3e50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.char-card > div:first-child img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Thông tin chữ */
+.char-info {
+    padding: 12px;
+    text-align: center;
+    background-color: #1e1e1e;
+}
+
+.char-name {
+    color: #ecf0f1;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* =========================================
+   RARITY, ICONS & UTILITIES
+   ========================================= */
+.rarity-5 { border-bottom: 4px solid #f1c40f; }
+.rarity-4 { border-bottom: 4px solid #9b59b6; }
+
+.shared-icon {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 50%;
+    padding: 3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+.icon-element { top: 10px; left: 10px; }
+.icon-weapon { top: 10px; right: 10px; }
+
+/* --- CHUẨN HÓA CHECKBOX XÓA (Giống hệt Weapons) --- */
+.delete-wrapper {
+    position: absolute;
+    top: 8px;
+    left: 8px; 
+    z-index: 10;
+    background-color: transparent !important; 
+    padding: 0 !important;
+    line-height: 0;
+}
+
+.delete-checkbox {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    transform: none; 
+}
+
+/* --- KHUNG CHỨA ẢNH ĐẠI DIỆN --- */
+.char-avatar-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    background-color: #2c3e50;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+}
+
+/* Thêm :not(.vision-icon) để css 100% này chừa icon hệ ra */
+.char-avatar-container img:not(.vision-icon) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- ICON HỆ (VISION) --- */
+.vision-icon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    background: rgba(30, 39, 50, 0.85);
+    border-radius: 50%;
+    padding: 3px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+}
+
+/* --- THÔNG BÁO TRỐNG --- */
+.empty-message {
+    color: #7f8c8d;
+    font-style: italic;
+}

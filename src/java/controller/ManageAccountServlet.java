@@ -6,11 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.Timestamp;
-import java.util.Calendar;
-import dao.DBContext;
+import dao.AccountDAO;
 
 @WebServlet(name = "ManageAccountServlet", urlPatterns = {"/manage-account"})
 public class ManageAccountServlet extends HttpServlet {
@@ -22,42 +18,52 @@ public class ManageAccountServlet extends HttpServlet {
         String actionType = request.getParameter("actionType");
         String targetUser = request.getParameter("targetUser");
         
-        String query = "";
-        boolean isBan = "banAccount".equals(actionType);
-        boolean isPw = "changePassword".equals(actionType);
-        boolean isDel = "deleteAccount".equals(actionType);
-
-        if (isPw) {
-            query = "UPDATE Accounts SET Password = ? WHERE Username = ?";
-        } else if (isBan) {
-            query = "UPDATE Accounts SET BanUntil = ? WHERE Username = ?";
-        } else if (isDel) {
-            query = "DELETE FROM Accounts WHERE Username = ?";
+        // Kiểm tra an toàn, tránh lỗi NullPointerException
+        if (actionType == null || targetUser == null) {
+            response.sendRedirect("home?type=account");
+            return;
         }
 
-        try (Connection conn = DBContext.getConnection();
-             PreparedStatement ps = conn.prepareStatement(query)) {
-            
-            if (isPw) {
-                ps.setString(1, request.getParameter("newPassword"));
-                ps.setString(2, targetUser);
-            } else if (isBan) {
-                int minutes = Integer.parseInt(request.getParameter("banDuration"));
-                Calendar cal = Calendar.getInstance();
-                cal.add(Calendar.MINUTE, minutes);
-                Timestamp banUntilTime = new Timestamp(cal.getTimeInMillis());
-                
-                ps.setTimestamp(1, banUntilTime);
-                ps.setString(2, targetUser);
-            } else if (isDel) {
-                ps.setString(1, targetUser);
+        AccountDAO dao = new AccountDAO();
+
+        try {
+            // Điều phối logic gọi trực tiếp xuống DAO bằng switch-case
+            switch (actionType) {
+                case "changeRole":
+                    // Nếu nút gạt bật, request nhận "Moderator". Nếu tắt, request trả về null.
+                    String checkboxRole = request.getParameter("newRole");
+                    String newRole = (checkboxRole != null) ? "Moderator" : "Viewer";
+                    dao.updateRole(targetUser, newRole);
+                    break;
+                    
+                case "changePassword":
+                    String newPassword = request.getParameter("newPassword");
+                    dao.changePassword(targetUser, newPassword);
+                    break;
+                    
+                case "banAccount":
+                    int minutes = Integer.parseInt(request.getParameter("banDuration"));
+                    // Nếu là vô thời hạn (-1), gán thời gian khóa bằng 100 năm (khoảng 52 triệu phút)
+                    if (minutes == -1) {
+                        minutes = 52560000; 
+                    }
+                    dao.banAccount(targetUser, minutes);
+                    break;
+                    
+                case "unbanAccount":
+                    dao.unbanAccount(targetUser);
+                    break;
+                    
+                case "deleteAccount":
+                    dao.deleteAccount(targetUser);
+                    break;
             }
-            
-            ps.executeUpdate();
         } catch (Exception e) {
+            System.out.println("Lỗi tại ManageAccountServlet: " + e.getMessage());
             e.printStackTrace();
         }
 
+        // Thực thi xong, điều hướng về lại giao diện quản trị
         response.sendRedirect("home?type=account");
     }
 }

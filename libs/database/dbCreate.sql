@@ -5,16 +5,43 @@ CREATE TABLE Accounts (
 );
 
 -- 1. CHARACTERS
+DROP TABLE IF EXISTS Characters;
+GO
 CREATE TABLE Characters (
-    CharacterID INT IDENTITY(1,1) PRIMARY KEY,
+    -- Primary Identifiers
+    CharacterID VARCHAR(50) PRIMARY KEY,
     Name NVARCHAR(100) NOT NULL,
-    Element VARCHAR(20) NOT NULL,         -- Pyro, Hydro, Anemo, etc.
-    WeaponType VARCHAR(20) NOT NULL,      -- Sword, Claymore, Polearm, etc.
-    Rarity INT CHECK (Rarity IN (4, 5)),
-    Constellation NVARCHAR(100) NOT NULL, -- e.g., "Umbrosus Orchid" for Yelan
+    Element VARCHAR(20),
+    WeaponType VARCHAR(20),
+    Rarity INT,
     Description NVARCHAR(MAX),
-    ImageURL VARCHAR(255)
+
+    -- Lore & Bio Information
+    Birthday VARCHAR(20),
+    ConstellationName NVARCHAR(100),
+    Title NVARCHAR(150),
+    Organization NVARCHAR(100),
+    ReleaseVersion VARCHAR(10),
+
+    -- Voice Actors
+    VaEnglish NVARCHAR(100),
+    VaJapanese NVARCHAR(100),
+    VaChinese NVARCHAR(100),
+    VaKorean NVARCHAR(100),
+
+    -- Talents (Kỹ năng & Thiên phú)
+    NormalAttack NVARCHAR(MAX),
+    ElementalSkill NVARCHAR(MAX),
+    ElementalBurst NVARCHAR(MAX),
+    PassiveTalent1 NVARCHAR(MAX),
+    PassiveTalent2 NVARCHAR(MAX),
+    UtilityPassive NVARCHAR(MAX),
+    AlternateSprint NVARCHAR(MAX),
+
+    -- Media & Assets
+    ImageFolderPath VARCHAR(255)
 );
+GO
 
 -- 2. WEAPONS
 CREATE TABLE Weapons (

@@ -15,16 +15,21 @@ public class LogoutServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         
-        // 1. Fetch the current session if it exists
-        HttpSession session = request.getSession(false);
+        // Lấy đường dẫn trang trước đó (trang người dùng đang đứng trước khi bấm Logout)
+        String referer = request.getHeader("Referer");
         
+        // Xóa Session
+        HttpSession session = request.getSession(false);
         if (session != null) {
-            // 2. Erase all session attributes and kill the token
             session.invalidate();
         }
         
-        // 3. Smoothly redirect the user back to the homepage as a guest
-        response.sendRedirect("home");
+        // Điều hướng mượt mà: Trở về trang cũ nếu có, nếu không có thì về home mặc định
+        if (referer != null && !referer.isEmpty()) {
+            response.sendRedirect(referer);
+        } else {
+            response.sendRedirect("home");
+        }
     }
 
     @Override

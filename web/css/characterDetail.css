@@ -1,212 +1,259 @@
-/* ==========================================================================
-   WIKI CHARACTER DETAIL - STRUCTURAL FRAMES (Thiết kế chia khung rõ ràng)
-   ========================================================================== */
+/* =========================================
+   1. BỘ THEME MÀU THEO NGUYÊN TỐ (GLASSMORPHISM)
+   ========================================= */
+.theme-hydro   { --bg-color: rgba(24, 45, 71, 0.55); --hl-color: #4a90e2; --shadow-color: rgba(74, 144, 226, 0.3); --page-bg: linear-gradient(135deg, #0a1b2e 0%, #040a12 100%); }
+.theme-pyro    { --bg-color: rgba(71, 28, 28, 0.55); --hl-color: #e74c3c; --shadow-color: rgba(231, 76, 60, 0.3); --page-bg: linear-gradient(135deg, #2e1111 0%, #120505 100%); }
+.theme-dendro  { --bg-color: rgba(28, 66, 32, 0.55); --hl-color: #2ecc71; --shadow-color: rgba(46, 204, 113, 0.3); --page-bg: linear-gradient(135deg, #0e2916 0%, #051208 100%); }
+.theme-electro { --bg-color: rgba(50, 25, 75, 0.55); --hl-color: #9b59b6; --shadow-color: rgba(155, 89, 182, 0.3); --page-bg: linear-gradient(135deg, #211133 0%, #0c0514 100%); }
+.theme-anemo   { --bg-color: rgba(23, 64, 56, 0.55); --hl-color: #1abc9c; --shadow-color: rgba(26, 188, 156, 0.3); --page-bg: linear-gradient(135deg, #0b2b26 0%, #051713 100%); }
+.theme-cryo    { --bg-color: rgba(23, 58, 74, 0.55); --hl-color: #00cec9; --shadow-color: rgba(0, 206, 201, 0.3); --page-bg: linear-gradient(135deg, #0a242e 0%, #051217 100%); }
+.theme-geo     { --bg-color: rgba(74, 58, 24, 0.55); --hl-color: #f1c40f; --shadow-color: rgba(241, 196, 15, 0.3); --page-bg: linear-gradient(135deg, #2b210d 0%, #120d04 100%); }
+.theme-unknown { --bg-color: rgba(30, 39, 50, 0.55); --hl-color: #bdc3c7; --shadow-color: rgba(189, 195, 199, 0.3); --page-bg: linear-gradient(135deg, #1e2732 0%, #0f141a 100%); }
 
-/* Thiết lập màu sắc hệ động định hình viền khung */
-[data-element="pyro"]    { --element-color: #ef5350; --element-border: rgba(239, 83, 80, 0.3); --element-bg: #1c1415; }
-[data-element="hydro"]   { --element-color: #29b6f6; --element-border: rgba(41, 182, 246, 0.3); --element-bg: #121924; }
-[data-element="anemo"]   { --element-color: #26a69a; --element-border: rgba(38, 166, 154, 0.3); --element-bg: #111a18; }
-[data-element="electro"] { --element-color: #ab47bc; --element-border: rgba(171, 71, 188, 0.3); --element-bg: #191421; }
-[data-element="dendro"]  { --element-color: #9ccc65; --element-border: rgba(156, 204, 101, 0.3); --element-bg: #151a12; }
-[data-element="cryo"]    { --element-color: #26c6da; --element-border: rgba(38, 198, 218, 0.3); --element-bg: #121b1f; }
-[data-element="geo"]     { --element-color: #ffa726; --element-border: rgba(255, 167, 38, 0.3); --element-bg: #1f1912; }
+/* =========================================
+   2. LAYOUT TỔNG & SPLASH ART NỀN
+   ========================================= */
+.main-container { background: var(--page-bg) !important; background-attachment: fixed !important; background-size: cover !important; min-height: 100vh; }
+.main-content { background: transparent !important; border: none !important; box-shadow: none !important; padding-bottom: 120px !important; position: relative; z-index: 1; }
 
-/* Nền tối của main-content */
-.main-content {
-    background-color: #121118 !important;
-    color: #e3e3e6 !important;
-    min-height: 100vh;
-    padding: 25px !important;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.global-splash-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    background-size: cover; background-position: center 15%; background-repeat: no-repeat;
+    z-index: 0; opacity: 0.75; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0) 100%);
 }
 
-/* Nút quay lại */
-.back-btn {
-    display: inline-block;
-    color: #a09eb0;
-    text-decoration: none;
-    font-size: 14px;
-    margin-bottom: 20px;
-    transition: color 0.2s;
-}
-.back-btn:hover { color: var(--element-color); }
-
-/* BỐ CỤC CHÍNH CHIA 2 CỘT KHUNG RÕ RÀNG */
-.wiki-container {
-    display: grid;
-    grid-template-columns: 380px 1fr;
-    gap: 25px;
-    align-items: start;
-}
-
-/* ======= KHUNG TRÁI: THẺ CARD CHỨA AVATAR & TÊN ======= */
-.wiki-left-panel {
-    background-color: var(--element-bg, #1a1921);
-    border: 2px solid var(--element-color, #444); /* Đường viền bao quanh rõ rệt định hình khung */
-    border-radius: 16px;
-    padding: 25px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-
-/* Khung phụ bọc riêng ảnh avatar để dễ quan sát */
-.wiki-avatar-box {
-    background-color: #0d0c10;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+.detail-header-wrapper { position: relative; width: 100%; border-radius: 15px; overflow: hidden; margin-bottom: 30px; background-color: transparent !important; box-shadow: none !important; }
+.detail-content-layer,
+.talents-container,
+.passive-card,
+.basic-info-board {
+    background: var(--bg-color) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4) !important;
     border-radius: 12px;
-    padding: 15px;
-    margin-bottom: 20px;
-    display: flex;
-    justify-content: center;
+}
+.detail-content-layer { position: relative; z-index: 2; padding: 30px; display: flex; gap: 30px; align-items: stretch; }
+
+/* =========================================
+   3. MOD TOOLBAR & NÚT SPLASH ART
+   ========================================= */
+.mod-toolbar { background-color: rgba(0,0,0,0.7); padding: 10px 20px; border-radius: 10px 10px 0 0; display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+.toolbar-label { color: #bdc3c7; font-size: 14px; }
+.toolbar-status { color: #2ecc71; font-size: 14px; margin-right: 20px; }
+
+.btn-change-splash {
+    background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ecf0f1; padding: 6px 15px; border-radius: 8px; font-size: 13px; font-weight: bold;
+    cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-change-splash:hover { background-color: rgba(52, 152, 219, 0.2); border-color: #3498db; color: #3498db; box-shadow: 0 0 10px rgba(52, 152, 219, 0.3); }
+
+/* =========================================
+   4. BỐ CỤC MOD VIEW & USER VIEW
+   ========================================= */
+.col-left, .col-right { flex: 0 0 260px; display: flex; flex-direction: column; }
+.col-center { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+
+.name-container { margin-bottom: 15px; display: flex; flex-direction: column; align-items: center; }
+.char-name-title { font-size: 24px; margin: 0; }
+.element-weapon-container { display: flex; gap: 10px; justify-content: center; width: 100%; }
+.element-weapon-item { flex: 1; }
+.shared-icon-wrapper { display: flex; justify-content: center; }
+.shared-icon { position: static; }
+.desc-container { margin-top: 20px; width: 100%; border-top: 1px dashed #34495e; padding-top: 15px; display: flex; flex-direction: column; }
+.desc-text { color: #bdc3c7; font-style: italic; font-size: 13px; line-height: 1.5; text-align: center; width: 100%; }
+
+.info-box { flex: 1; }
+.info-box-title { color: #f1c40f; margin-top: 0; border-bottom: 1px solid #34495e; padding-bottom: 10px; }
+.info-grid { display: grid; grid-template-columns: 110px 1fr; gap: 12px 15px; align-items: center; }
+.info-label { color: #bdc3c7; font-size: 14px; }
+.info-value-container { position: relative; display: flex; align-items: center; width: 100%; }
+.info-value { color: white; font-size: 14px; font-weight: bold; }
+
+/* User View */
+.uv-wrapper { display: flex; gap: 30px; width: 100%; box-sizing: border-box; }
+.uv-avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 2px solid var(--hl-color); box-shadow: 0 0 15px var(--shadow-color); }
+.uv-avatar-col { width: 250px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.uv-avatar-frame { position: relative; width: 160px; height: 160px; }
+.uv-vision-icon { position: absolute; top: -15px; right: -15px; width: 45px; height: 45px; background: #1e2732; border-radius: 50%; padding: 3px; box-shadow: 0 4px 8px rgba(0,0,0,0.5); }
+.uv-weapon-icon { position: absolute; bottom: -10px; right: -15px; width: 40px; height: 40px; background: #1e2732; border-radius: 50%; padding: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.5); }
+.uv-char-name { color: #fff; font-size: 30px; margin: 5px 0 0 0; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.uv-char-desc { color: #bdc3c7; font-size: 20px; font-style: italic; text-align: center; line-height: 1.5; }
+
+.uv-rarity-stars { height: 28px; display: flex; justify-content: center; gap: 4px; margin: 5px 0 10px; }
+.uv-rarity-stars .star { color: #f1c40f; font-size: 24px; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+.uv-rarity-stars .invisible { visibility: hidden; }
+
+.uv-attr-grid { display: grid; grid-template-columns: 1fr 1fr; row-gap: 20px; column-gap: 30px; }
+.uv-attr-item { display: flex; }
+.uv-attr-label { width: 130px; color: rgba(255,255,255,0.6); font-size: 20px; font-weight: bold; }
+.uv-attr-val { color: #ecf0f1; font-size: 20px; font-weight: 500; }
+.uv-attr-val.capitalize { text-transform: capitalize; }
+.uv-text-highlight { color: var(--hl-color); font-size: 16px; font-weight: bold; text-transform: capitalize; }
+
+.uv-portrait-col { width: 280px; display: flex; flex-direction: column; align-items: flex-end; }
+.uv-portrait-box { width: 100%; height: 500px; border-radius: 12px; overflow: hidden; border: 1px solid var(--shadow-color); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.uv-portrait-box img { width: 100%; height: 100%; object-fit: cover; }
+
+/* =========================================
+   5. IMAGE WRAPPER & OVERLAY QUẢN LÝ ẢNH
+   ========================================= */
+.img-wrapper {
+    position: relative; overflow: hidden; background-color: rgba(0,0,0,0.3); display: flex;
+    width: 85px !important; height: 85px !important; min-width: 85px !important;
+    flex-shrink: 0 !important; object-fit: cover; border-radius: 12px;
+}
+.img-wrapper.avatar-large { height: 250px; width: 100% !important; min-width: 100% !important; margin-bottom: 15px; border: none; }
+.theme-border-img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 2px solid var(--hl-color); box-shadow: 0 0 15px var(--shadow-color); }
+
+.img-overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.7);
+    display: none; flex-direction: column; justify-content: center; align-items: center; color: white; cursor: pointer; backdrop-filter: blur(2px);
+}
+.is-editing .img-wrapper:hover .img-overlay { display: flex; }
+.overlay-icon { font-size: 30px; }
+.overlay-text { font-size: 12px; text-align: center; }
+.file-upload-hidden { display: none; }
+
+/* Phân loại kích thước Icon trong card Passive / Constellation */
+.passive-card .img-wrapper,
+.constellation-card .img-wrapper,
+.const-box {
+    width: 85px !important; height: 85px !important; min-width: 85px !important;
+    flex-shrink: 0 !important; object-fit: cover; border-radius: 12px; border: none !important; outline: none !important; box-shadow: none !important;
+}
+.tab-content .talent-icon-box.img-wrapper {
+    width: 140px !important; height: 140px !important; min-width: 140px !important; border-radius: 16px !important;
 }
 
-.wiki-avatar {
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
+/* =========================================
+   6. EDIT INPUTS & SELECTS
+   ========================================= */
+.is-editing .info-value { display: none !important; }
+.is-editing .edit-input, .is-editing .edit-select { display: block; }
+.edit-only-flex { display: none; }
+.is-editing .edit-only-flex { display: flex; }
+
+.edit-input, .edit-select {
+    display: none; width: 100%; background-color: transparent !important; border: none !important;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2) !important; color: #ecf0f1 !important;
+    box-shadow: none !important; padding: 5px 0 !important; font-family: inherit; font-size: 13px;
+}
+.edit-input:focus, .edit-select:focus { outline: none !important; background-color: rgba(0, 0, 0, 0.15) !important; border-bottom: 1px solid var(--hl-color) !important; }
+textarea.edit-input { resize: vertical !important; overflow: hidden; }
+
+.name-input { font-size: 20px; font-weight: bold; text-align: center; }
+.desc-input { font-style: italic; text-align: center; width: 100%; }
+
+.edit-select option { background-color: #1e2732 !important; color: #ecf0f1 !important; padding: 10px; }
+
+/* =========================================
+   7. TALENTS, PASSIVES & CONSTELLATIONS
+   ========================================= */
+.talents-container { padding: 25px; margin-top: 20px; border-radius: 12px; }
+.talents-header { color: #ecf0f1; font-size: 30px; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+.talents-header.passive-header { border-bottom-color: #e67e22; }
+.talents-header.const-header { color: var(--hl-color); border-bottom-color: var(--shadow-color); }
+
+/* Combat Talents Tabs */
+.tab-buttons { display: flex; gap: 5px; border-bottom: 1px solid #34495e; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn { background-color: #2c3e50; color: #bdc3c7; border: none; padding: 12px 25px; font-size: 14px; font-weight: bold; cursor: pointer; border-radius: 8px 8px 0 0; transition: all 0.3s ease; }
+.tab-btn:hover { background-color: #34495e; color: white; }
+.tab-btn.active { background-color: #3498db; color: white; }
+.tab-content { display: none; background: transparent !important; border: none !important; animation: fadeIn 0.4s ease-in-out; }
+.tab-content.active { display: flex; gap: 25px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.talent-icon-box { width: 240px; height: 135px; flex-shrink: 0; background-color: #1a1a1a; overflow: hidden; position: relative; }
+.talent-icon-box img { width: 100%; height: 100%; object-fit: cover; }
+
+.talent-details { flex: 1; }
+.talent-header-row { width: 100%; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.talent-name-input { font-weight: bold; color: #e67e22; font-size: 16px; flex: 1; box-sizing: border-box; }
+.talent-desc-col { width: 100%; flex: 1; display: flex; flex-direction: column; }
+.talent-desc-text { color: #bdc3c7; font-size: 18px; width: 100%; line-height: 1.6; white-space: pre-wrap; }
+.talent-desc-input { width: 100%; box-sizing: border-box; flex: 1; }
+
+/* Passives Grid */
+.passives-grid { display: flex; flex-wrap: wrap; gap: 20px; width: 100%; }
+.passive-card {
+    flex: 1 1 48% !important; min-width: 500px !important; max-width: 100% !important;
+    box-sizing: border-box !important; display: flex !important; flex-direction: row !important;
+    align-items: flex-start !important; padding: 25px !important; gap: 20px !important; border-radius: 12px;
+}
+.passive-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+.passive-details { display: flex; flex-direction: column; height: 100%; width: 100%; overflow: hidden; justify-content: center; }
+.is-editing .passive-details { padding-right: 0 !important; }
+
+.passive-header-row { width: 100%; margin-bottom: 8px; }
+.passive-name-input { font-weight: bold; color: #e67e22; font-size: 16px; width: 100%; box-sizing: border-box; }
+.passive-desc-col { width: 100%; flex: 1; display: flex; flex-direction: column; }
+.passive-desc-input { width: 100%; box-sizing: border-box; flex: 1; }
+.passive-action-row { justify-content: flex-end; align-items: center; gap: 15px; margin-top: 10px; width: 100%; }
+
+.passive-view-title { color: #e67e22; font-weight: bold; font-size: 16px; }
+.passive-view-desc-box { width: 100%; flex: 1; overflow-y: auto; }
+.passive-view-desc { color: #bdc3c7; font-size: 18px; line-height: 1.5; font-weight: bold; }
+
+.btn-add-passive {
+    display: none; border: 2px dashed #7f8c8d; background-color: rgba(255,255,255,0.02);
+    color: #bdc3c7; border-radius: 12px; cursor: pointer; justify-content: center; align-items: center;
+    min-height: 120px; font-size: 18px; font-weight: bold; transition: all 0.3s; width: 100%;
+}
+.btn-add-passive:hover { border-color: #3498db; color: #3498db; background-color: rgba(52, 152, 219, 0.1); }
+.is-editing .btn-add-passive { display: flex; }
+
+.toggle-group { display: flex; align-items: center; gap: 5px; }
+.toggle-label { font-size: 12px; color: #bdc3c7; }
+.role-switch.small-switch { transform: scale(0.7); margin: 0; }
+.role-switch input:disabled + .slider { background-color: #34495e; cursor: not-allowed; }
+.role-switch input:disabled + .slider:before { background-color: #7f8c8d; }
+.delete-btn { color: #e74c3c; cursor: pointer; font-size: 12px; font-weight: bold; }
+.delete-btn-new { cursor: pointer; color: #e74c3c; font-size: 13px; font-weight: bold; background: rgba(231, 76, 60, 0.1); padding: 5px 10px; border-radius: 5px; border: 1px solid rgba(231, 76, 60, 0.3); }
+
+/* Constellations List */
+.constellation-list { display: flex; flex-direction: column; gap: 15px; }
+.constellation-list .passive-card { width: 100% !important; max-width: 100% !important; }
+
+/* =========================================
+   8. NÚT FLOATING SAVE & BASIC INFO BOARDS
+   ========================================= */
+.floating-save-wrapper { position: fixed; bottom: 40px; right: 40px; z-index: 9999; }
+.btn-save-floating {
+    background: var(--hl-color); color: #fff; padding: 15px 35px; border: none; border-radius: 12px;
+    font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 8px 25px var(--shadow-color);
+    transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-save-floating:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+.rarity-star-mod { font-size: 26px; color: #f1c40f; line-height: 1; }
+.basic-info-board { flex: 1; margin-top: 0 !important; padding: 25px 35px !important; display: flex; flex-direction: column; }
+.basic-info-header { border-bottom-color: var(--hl-color) !important; margin-top: 0; margin-bottom: 25px !important; }
+.basic-info-grid { row-gap: 25px !important; }
+
+/* =========================================
+   9. HOYOWIKI TYPOGRAPHY & TEXT HIGHLIGHTS
+   ========================================= */
+.talent-type-label { display: none !important; }
+.talent-name-val, .talent-name-input,
+.passive-view-title, .passive-name-input {
+    color: #ffffff !important; font-size: 26px !important; font-weight: 900 !important; letter-spacing: 0.5px; width: 100%; margin-bottom: 5px;
+}
+.is-editing .talent-type-label { display: inline-block !important; font-size: 13px; color: #7f8c8d !important; }
+.is-editing .talent-name-input, .is-editing .passive-name-input {
+    border-bottom: 1px dashed rgba(255,255,255,0.3) !important; background: rgba(0,0,0,0.2) !important; padding-left: 10px !important;
 }
 
-/* Khung phụ chứa thông tin chữ bên dưới ảnh */
-.wiki-left-panel-info {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 15px;
-}
-
-.wiki-left-panel .wiki-rarity {
-    color: #ffb13d;
-    font-size: 16px;
-    margin-bottom: 5px;
-}
-
-.wiki-left-panel h1 {
-    font-size: 34px;
-    font-weight: 700;
-    margin: 5px 0 15px 0;
-    color: #fff;
-}
-
-.wiki-left-panel-meta {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 14px;
-    color: #b3b1bd;
-}
-
-/* ======= KHUNG PHẢI: CHỨA CÁC KHỐI THÔNG TIN CHIA PHẦN ======= */
-.wiki-right-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-/* Định dạng một hộp (card) thông tin độc lập */
-.wiki-card-block {
-    background-color: #1a1921;
-    border: 1px solid rgba(255, 255, 255, 0.08); /* Viền xám mảnh phân định ranh giới */
-    border-radius: 14px;
-    padding: 25px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
-
-/* Tiêu đề phân chia tiểu mục bên trong hộp */
-.wiki-section-title {
-    font-size: 18px;
-    font-weight: 600;
-    color: #fff;
-    margin: 0 0 20px 0;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--element-color); /* Đường gạch dưới rõ ràng theo hệ */
-}
-
-/* Khung hiển thị các badge (thuộc tính) */
-.wiki-badge-row {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.wiki-badge {
-    padding: 6px 16px;
-    border-radius: 6px; /* Bo góc nhẹ góc vuông dễ nhìn */
-    font-size: 13px;
-    font-weight: 600;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.badge-element {
-    background-color: var(--element-color);
-    color: #121118;
-    border-color: var(--element-color);
-}
-
-.badge-weapon {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: #d1d0d6;
-}
-
-.desc-text {
-    line-height: 1.6;
-    color: #b3b1bd;
-    font-size: 14.5px;
-    margin: 0;
-}
-
-/* ======= HỆ THỐNG PHÂN CHIA Ô CUNG MỆNH KHÉP KÍN ======= */
-.const-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-/* Định hình từng ô Cung mệnh thành một hàng khép kín */
-.const-row {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    background-color: #131218; /* Màu nền tối hơn hộp cha tạo chiều sâu */
-    border: 1px solid rgba(255, 255, 255, 0.05); /* Viền hộp riêng biệt */
-    padding: 15px 20px;
-    border-radius: 10px;
-    transition: border-color 0.2s, background-color 0.2s;
-}
-
-/* Khi di chuột vào ô cung mệnh nào, ô đó sẽ sáng viền hệ */
-.const-row:hover {
-    border-color: var(--element-color);
-    background-color: rgba(255, 255, 255, 0.02);
-}
-
-/* Khung vuông chứa số thứ tự Cung mệnh C1, C2... */
-.const-num-box {
-    background-color: rgba(255, 255, 255, 0.03);
-    color: var(--element-color);
-    border: 1px solid var(--element-border);
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 15px;
-    flex-shrink: 0;
-}
-
-.const-row:hover .const-num-box {
-    background-color: var(--element-color);
-    color: #121118;
-}
-
-.const-detail h4 {
-    margin: 0 0 5px 0;
-    color: #fff;
-    font-size: 15px;
-}
-
-.const-detail p {
-    margin: 0;
-    color: #8e8c99;
-    font-size: 13.5px;
-    line-height: 1.45;
-}
+.text-hydro    { color: #4a90e2 !important; font-weight: bold; }
+.text-pyro     { color: #e74c3c !important; font-weight: bold; }
+.text-cryo     { color: #00cec9 !important; font-weight: bold; }
+.text-electro  { color: #9b59b6 !important; font-weight: bold; }
+.text-geo      { color: #f1c40f !important; font-weight: bold; }
+.text-anemo    { color: #1abc9c !important; font-weight: bold; }
+.text-dendro   { color: #2ecc71 !important; font-weight: bold; }
+.text-physical { color: #ecf0f1 !important; font-weight: bold; }
+.text-gold     { color: #f1c40f !important; font-weight: bold; }

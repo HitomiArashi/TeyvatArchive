@@ -3,9 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/manhh/OneDrive/Máy%20tính/Connector/Language%20Learning/Java%20Web/GenshinAssignment/web/home.jsp</file>
-            <file>file:/C:/Users/manhh/OneDrive/Máy%20tính/Connector/Language%20Learning/Java%20Web/GenshinAssignment/web/index.html</file>
-            <file>file:/C:/Users/manhh/OneDrive/Máy%20tính/Connector/Language%20Learning/Java%20Web/GenshinAssignment/src/java/controller/HomeServlet.java</file>
+            <file>file:/C:/Users/manhh/OneDrive/Máy%20tính/Connector/Language%20Learning/Java%20Web/GenshinAssignment/src/java/dao/WeaponDAO.java</file>
+            <file>file:/C:/Users/manhh/OneDrive/Máy%20tính/Connector/Language%20Learning/Java%20Web/GenshinAssignment/web/weapons.jsp</file>
+            <file>file:/C:/Users/manhh/OneDrive/Máy%20tính/Connector/Language%20Learning/Java%20Web/GenshinAssignment/src/java/controller/WeaponsServlet.java</file>
+            <file>file:/C:/Users/manhh/OneDrive/Máy%20tính/Connector/Language%20Learning/Java%20Web/GenshinAssignment/src/java/model/Weapon.java</file>
         </group>
     </open-files>
 </project-private>
